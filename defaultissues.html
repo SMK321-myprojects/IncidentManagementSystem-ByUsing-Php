@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resolved Issues</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #FFF4EA;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #C96868;
+      margin-bottom: 40px;
+    }
+
+    .issue-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .issue-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-left: 6px solid #C96868;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .issue-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .issue-title {
+      font-size: 18px;
+      color: #0b1c1f;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .issue-description {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .issue-meta {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .issue-solution {
+      background-color: #FADFA1;
+      padding: 12px;
+      border-radius: 10px;
+      color: #0b1c1f;
+      font-size: 13px;
+      margin-top: 10px;
+      border: 1px solid #e6c777;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Resolved Issues Only</h1>
+
+  <div class="issue-container" id="issueContainer"></div>
+
+  <script>
+   const issues = [
+  { title: "Login Delay", description: "Users experience delays while logging in.", priority: "High", location: "Login Page", status: "Resolved", solution: "Optimized backend login handler." },
+  { title: "Broken Avatar Upload", description: "Avatar upload fails silently.", priority: "Medium", location: "Profile Settings", status: "Resolved", solution: "Fixed file validation script." },
+  { title: "Chat Not Loading", description: "Chat panel doesn't load for some users.", priority: "High", location: "Messaging", status: "Resolved", solution: "Resolved WebSocket connection issue." },
+  { title: "Report Download Fails", description: "Download button does nothing.", priority: "Low", location: "Reports Section", status: "Resolved", solution: "Rewired download event handler." },
+  { title: "Dark Mode Glitch", description: "Dark mode resets on reload.", priority: "Low", location: "UI Settings", status: "Resolved", solution: "Saved theme in localStorage." },
+  { title: "Calendar Overlap", description: "Events overlap visually.", priority: "Medium", location: "Calendar", status: "Resolved", solution: "Adjusted layout logic for events." },
+  { title: "Search Broken", description: "Search returns no results.", priority: "High", location: "Global Search", status: "Resolved", solution: "Fixed indexing issue in DB." },
+  { title: "Mobile UI Crash", description: "Crashes on iPhone 13.", priority: "High", location: "Mobile Web", status: "Resolved", solution: "Added compatibility polyfill." },
+  { title: "Notifications Disabled", description: "Users stopped getting alerts.", priority: "Medium", location: "Notifications", status: "Resolved", solution: "Restarted cron job & fixed token." },
+  { title: "Missing Terms Link", description: "Terms link doesn't work.", priority: "Low", location: "Footer", status: "Resolved", solution: "Fixed broken href in HTML." },
+  { title: "Image Compression Issue", description: "Images get pixelated.", priority: "Medium", location: "Gallery", status: "Resolved", solution: "Updated compression settings." },
+  { title: "Feedback Button Stuck", description: "Button doesn't respond.", priority: "Low", location: "Feedback Form", status: "Resolved", solution: "Fixed JS event bubbling." },
+  { title: "Delayed Email Alerts", description: "Alerts arrive hours later.", priority: "High", location: "Mail Service", status: "Resolved", solution: "Optimized queue processing." },
+  { title: "Keyboard Shortcuts Broken", description: "Shortcuts not responding.", priority: "Medium", location: "Editor", status: "Resolved", solution: "Fixed key event mapping." },
+  { title: "User Stats Blank", description: "No stats showing for new users.", priority: "Low", location: "Dashboard", status: "Resolved", solution: "Initialized data on registration." },
+  { title: "PDF Export Broken", description: "Users can't export reports as PDF.", priority: "High", location: "Reports Module", status: "Resolved", solution: "Fixed the PDF generation module dependency." }
+];
+
+
+    const container = document.getElementById("issueContainer");
+
+    const resolvedIssues = issues.filter(issue => issue.status.toLowerCase() === "resolved");
+
+    resolvedIssues.forEach(issue => {
+      const card = document.createElement("div");
+      card.className = "issue-card";
+
+      card.innerHTML = `
+        <div class="issue-title">${issue.title}</div>
+        <div class="issue-description">${issue.description}</div>
+        <div class="issue-meta"><strong>Priority:</strong> ${issue.priority}</div>
+        <div class="issue-meta"><strong>Location:</strong> ${issue.location}</div>
+        <div class="issue-meta"><strong>Status:</strong> ${issue.status}</div>
+        <div class="issue-solution"><strong>Solution:</strong> ${issue.solution}</div>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
